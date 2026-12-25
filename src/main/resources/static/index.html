@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>Employee Management System</h1>
+        <p>Manage your employees in one place</p>
+    </header>
+
+    <section class="panel">
+        <h2 id="formTitle">Add Employee</h2>
+        <form id="employeeForm">
+            <input type="hidden" id="id">
+            <label for="name">Employee Name</label>
+            <input type="text" id="name" placeholder="Enter employee name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter employee email" required>
+            <label for="department">Department</label>
+            <select id="department" required>
+                <option value="">Select department</option>
+            </select>
+            <label for="salary">Salary</label>
+            <input type="number" id="salary" placeholder="Enter salary" min="0" step="0.01" required>
+            <div class="buttons">
+                <button type="submit" id="saveButton">Add Employee</button>
+                <button type="button" id="cancelButton" class="secondary" hidden>Cancel</button>
+            </div>
+        </form>
+        <p id="message" role="status"></p>
+    </section>
+
+    <section class="panel">
+        <div class="table-heading">
+            <h2>Employee List</h2>
+            <button type="button" id="refreshButton" class="secondary">Refresh</button>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Salary</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="employeeList"></tbody>
+            </table>
+        </div>
+        <p id="emptyMessage" hidden>No employees found.</p>
+    </section>
+
+    <section class="panel">
+        <h2 id="departmentFormTitle">Manage Departments</h2>
+        <form id="departmentForm">
+            <input type="hidden" id="departmentId">
+            <label for="departmentName">Department Name</label>
+            <input type="text" id="departmentName" placeholder="e.g. IT, HR, CSE" required>
+            <div class="buttons">
+                <button type="submit" id="departmentSaveButton">Add Department</button>
+                <button type="button" id="departmentCancelButton" class="secondary" hidden>Cancel</button>
+            </div>
+        </form>
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>ID</th><th>Department</th><th>Actions</th></tr></thead>
+                <tbody id="departmentList"></tbody>
+            </table>
+        </div>
+        <p id="departmentEmptyMessage" hidden>No departments found.</p>
+    </section>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
